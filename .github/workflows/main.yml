@@ -9,8 +9,12 @@ jobs:
         with:
           java-version: "25"
           distribution: microsoft
-      - run: bash ./gradlew build
+      - run: |
+          for z in *.zip; do if [ -f "$z" ]; then unzip -o "$z"; fi; done
+          find . -not -path './.git*'
+          cd "$(dirname "$(find . -name gradlew -print -quit)")"
+          bash ./gradlew build
       - uses: actions/upload-artifact@v7
         with:
           name: mod
-          path: build/libs/
+          path: "**/build/libs/*.jar"
